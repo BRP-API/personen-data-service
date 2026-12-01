@@ -1,0 +1,18 @@
+services:
+
+  gezag-wiremock:
+    container_name: gezag-wiremock
+    image: wiremock/wiremock:3.13.1
+    command:
+      - --global-response-templating
+      - --disable-banner
+    ports:
+      - "5020:8080"
+    volumes:
+      - ./wiremock:/home/wiremock
+    networks:
+      - brp-api-network
+
+networks:
+  brp-api-network:
+    name: brp-api-network
