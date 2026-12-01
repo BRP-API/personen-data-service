@@ -16,14 +16,17 @@ spec:
     spec:
       containers:
         - name: gezag-app
-          image: ghcr.io/brp-api/gezag-mock:1.0.0-latest
-          env:
-            - name: ASPNETCORE_ENVIRONMENT
-              value: Release
-            - name: ASPNETCORE_URLS
-              value: http://+:5020
+          image: wiremock/wiremock:3.13.1
+          args:
+            - --port=5020
+            - --global-response-templating
+            - --disable-banner
           ports:
             - containerPort: 5020
+          volumeMounts:
+            - name: gezag-wiremock-mappings
+              mountPath: /home/wiremock/mappings
+              readOnly: true
         - name: gezag-proxy
           image: ghcr.io/brp-api/gezag-proxy-mock:1.0.0-latest
           env:
@@ -40,3 +43,7 @@ spec:
           ports:
             - name: http-gezag
               containerPort: 5130
+      volumes:
+        - name: gezag-wiremock-mappings
+          configMap:
+            name: gezag-wiremock-mappings

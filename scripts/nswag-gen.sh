@@ -16,8 +16,6 @@ fi
 sed $SED_INPLACE 's/^\([[:space:]]*\)\(properties\)/\1additionalProperties: false\n&/g' ./specificatie/resolved/openapi.yaml
 sed $SED_INPLACE 's/^\([[:space:]]*\)\(properties\)/\1additionalProperties: false\n&/g' ./specificatie/resolved/openapi-v1.yaml
 
-npx --ignore-scripts nswag run src/GezagMock/server.nswag
-npx --ignore-scripts nswag run src/GezagMock/serverDeprecated.nswag
 npx --ignore-scripts nswag run src/DataTransferObjects.nswag
 npx --ignore-scripts nswag run src/DataTransferObjectsDeprecated.nswag
 npx --ignore-scripts nswag run src/DataTransferObjectsCommon.nswag

@@ -1,0 +1,17 @@
+{
+  "name": "gezag API - default: geen gezag",
+  "priority": 10,
+  "request": {
+    "method": "POST",
+    "urlPath": "/api/v1/opvragenBevoegdheidTotGezag"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "personen": []
+    }
+  }
+}

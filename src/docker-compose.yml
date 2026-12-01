@@ -5,10 +5,3 @@ services:
     build:
       context: .
       dockerfile: Personen.Data.Service/Dockerfile
-
-  gezagmock:
-    container_name: gezagmock
-    image: ghcr.io/brp-api/gezag-mock:latest
-    build:
-      context: .
-      dockerfile: GezagMock/Dockerfile
