@@ -1,7 +1,8 @@
 # BRP-testdatabase (rvig_haalcentraal_testdata), met optioneel pgAdmin.
 #
 # Eenmalig inloggen bij GHCR. De gh-token heeft standaard geen scope
-# Voor het pullen van private container images is read:packages vereist. Voeg deze eerst toe met:
+# Voor het pullen van private container images is read:packages scope vereist.
+# Voeg deze eerst toe met:
 #   gh auth refresh -s read:packages
 # En log vervolgens in bij GHCR met:
 #   gh auth token | docker login ghcr.io -u <github-gebruikersnaam> --password-stdin
