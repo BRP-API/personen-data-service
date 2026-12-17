@@ -2,6 +2,8 @@
 
 # This stage is used when running from VS in fast mode (Default for Debug configuration)
 FROM mcr.microsoft.com/dotnet/aspnet:10.0-alpine AS base
+# Patch OS packages (e.g. busybox) that are not yet updated in the base image
+RUN apk upgrade --no-cache
 # Disable config change monitoring for better container performance
 # See https://github.com/Contrast-Security-OSS/agent-operator/blob/master/docs/public/08-tips.md
 ENV DOTNET_HOSTBUILDER__RELOADCONFIGONCHANGE=false
